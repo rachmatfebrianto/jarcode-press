@@ -2,6 +2,8 @@
 
 Jarcode Press is a Python static site generator for Markdown blogs and learning series. Configure your site in YAML and customize its Jinja templates. The generated site is plain HTML, CSS, and JavaScript.
 
+[See a live example](https://rachmat.jarcode.workers.dev).
+
 The starter includes example articles, one draft series post, and a sample About page. Replace these with your own content when you are ready.
 
 ## 1. Quick start
