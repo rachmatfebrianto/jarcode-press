@@ -128,3 +128,7 @@ python -m unittest discover -s tests
 ```
 
 Builds reject invalid required metadata, unknown categories, unregistered series, duplicate slugs or lesson numbers, and broken local resource/anchor links. The production directory is regenerated after validation so previously published files do not remain when unpublished. Review generated files and ensure the correct Cloudflare account and domain before deployment.
+
+## License
+
+Jarcode Press is available under the [MIT License](LICENSE). The bundled Prism code retains its [own MIT license and copyright notice](assets/vendor/PRISM-LICENSE.txt).
