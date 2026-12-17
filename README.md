@@ -8,7 +8,11 @@ The starter includes example articles, one draft series post, and a sample About
 
 ## 1. Quick start
 
-Install Python 3.10 or newer, then clone the repository:
+Use Python 3.10–3.14. The commands below select Python 3.14 explicitly.
+
+**Python 3.15 on Windows.** The pinned `PyYAML==6.0.3` release has no CPython 3.15 wheel. Installation falls back to a source build, which can fail when Microsoft C++ Build Tools are missing. Use Python 3.14 for the prebuilt wheel. [PyYAML 6.0.3 release files](https://pypi.org/project/PyYAML/6.0.3/#files)
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/rachmatfebrianto/jarcode-press.git
@@ -18,7 +22,7 @@ cd jarcode-press
 **Windows PowerShell**
 
 ```powershell
-py -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe build.py
 .\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory dist
@@ -27,7 +31,7 @@ py -m venv .venv
 **Linux or macOS**
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python build.py
