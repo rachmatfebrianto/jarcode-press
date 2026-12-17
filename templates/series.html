@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% from 'catalog.html' import post_count, article_details %}
+
+{% block content %}
+<main class="series-directory catalog" id="main_content" tabindex="-1">
+  <p class="catalog-back"><a href="{{ rel('articles/index.html') }}">← Articles</a></p>
+  <h1>{{ series.name }}</h1>
+  {% if series.description %}<p class="catalog-description">{{ series.description }}</p>{% endif %}
+  <p class="catalog-meta">{{ series.category }} · {{ post_count(series) }}</p>
+  {% if series.entries %}
+    <section class="catalog-section">
+      <h2>Posts</h2>
+      <ol class="catalog-list">
+        {% for lesson in series.entries %}
+          <li class="catalog-entry" value="{{ lesson.lesson }}">
+            <a class="lesson-directory-link" href="{{ rel(lesson.path) }}">
+              <span class="catalog-lesson-number">{{ '%02d'|format(lesson.lesson) }}.</span>
+              <span>{{ lesson.title }}</span>
+            </a>
+            <p class="catalog-meta">{{ article_details(lesson) }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+</main>
+{% endblock %}

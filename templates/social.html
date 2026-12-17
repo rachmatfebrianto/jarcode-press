@@ -1,0 +1,18 @@
+{% set share_title = cfg.site.name if is_home else title %}
+{% set share_image = cfg.site.url.rstrip('/') ~ '/social-preview.png' %}
+{% set share_alt = cfg.site.name ~ ' and a terminal icon' %}
+<meta property="og:type" content="{{ 'article' if article else 'website' }}">
+<meta property="og:site_name" content="{{ cfg.site.name }}">
+<meta property="og:title" content="{{ share_title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ share_image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ share_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ share_title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ share_image }}">
+<meta name="twitter:image:alt" content="{{ share_alt }}">

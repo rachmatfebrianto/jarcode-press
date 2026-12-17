@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="catalog not-found" id="main_content" tabindex="-1">
+  <h1>Page not found</h1>
+  <p>This page may have moved or the address may be incorrect.</p>
+  <p class="not-found-links">
+    <a href="{{ rel('index.html') }}">Home</a>
+    <a href="{{ rel('articles/index.html') }}">Browse articles</a>
+  </p>
+</main>
+{% endblock %}

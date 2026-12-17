@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% from 'catalog.html' import post_count %}
+{% from 'icons.html' import icon %}
+{% macro category_label(name, slug, seen) %}
+  <span class="catalog-category"{% if slug not in seen.slugs %} id="{{ slug }}"{% endif %}>{{ name }}</span>
+  {% set seen.slugs = seen.slugs + [slug] %}
+{% endmacro %}
+
+{% block content %}
+<main class="article-index catalog" id="main_content" tabindex="-1">
+  <h1 class="sr-only">Articles</h1>
+  {% set seen = namespace(slugs=[]) %}
+  {% if (series_list and standalone) or filter_categories|length > 1 %}
+    <div class="catalog-filters" role="group" aria-label="Filter articles" hidden>
+      {% if series_list and standalone %}
+        <label>
+          Show
+          <select name="type">
+            <option value="">All content</option>
+            <option value="series">Learning Series</option>
+            <option value="blog">Blog Posts</option>
+          </select>
+        </label>
+      {% endif %}
+      {% if filter_categories|length > 1 %}
+        <label>
+          Category
+          <select name="category">
+            <option value="">All categories</option>
+            {% for category in filter_categories %}
+              <option value="{{ category.slug }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+    </div>
+    <p class="sr-only catalog-filter-status" role="status"></p>
+    <p class="catalog-empty" hidden>No entries match these filters.</p>
+  {% endif %}
+  {% if series_list %}
+    <section class="catalog-section catalog-primary" data-catalog-type="series">
+      <h2 class="catalog-section-heading">{{ icon('book-open') }} Learning Series</h2>
+      <ul class="catalog-list">
+        {% for series in series_list %}
+          <li class="catalog-series" id="{{ series.slug }}" data-category="{{ series.category_slug }}">
+            <div class="catalog-row">
+              <h3 class="catalog-title">
+                <a class="catalog-series-link" href="{{ rel(series.path) }}">
+                  {{ icon(series.get('icon')) or icon(series.category) or icon('book-open') }} <span>{{ series.name }}</span>
+                </a>
+              </h3>
+              {{ category_label(series.category, series.category_slug, seen) }}
+            </div>
+            {% if series.description %}<p class="catalog-description">{{ series.description }}</p>{% endif %}
+            <div class="catalog-actions">
+              <span class="catalog-meta">{{ post_count(series) }}</span>
+              <a href="{{ rel(series.path) }}" aria-label="View all posts in {{ series.name }}">View all posts</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if standalone %}
+    <section class="catalog-section{% if not series_list %} catalog-primary{% endif %}" data-catalog-type="blog">
+      <h2 class="catalog-section-heading">{{ icon('file') }} Blog Posts</h2>
+      <ul class="catalog-list">
+        {% for article in standalone %}
+          <li class="catalog-entry catalog-blog-entry" data-category="{{ article.category_slug }}">
+            <div class="catalog-row">
+              <h3 class="catalog-title"><a href="{{ rel(article.path) }}">{{ article.title }}</a></h3>
+              <div class="catalog-blog-labels">
+                {{ category_label(article.category, article.category_slug, seen) }}
+                {% if not article.published %}<span class="catalog-meta">Draft preview</span>{% endif %}
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if not series_list and not standalone %}
+    <p>No articles yet.</p>
+  {% endif %}
+</main>
+{% endblock %}

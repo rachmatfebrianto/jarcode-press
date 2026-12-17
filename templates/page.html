@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<main class="{{ 'about-page' if page.slug == 'about' else 'article static-page' }}" id="main_content" tabindex="-1"><h1{% if not page.show_title %} class="sr-only"{% endif %}>{{ page.title }}</h1>{{ page.html|safe }}</main>{% endblock %}

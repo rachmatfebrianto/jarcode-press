@@ -1,0 +1,49 @@
+site:
+  name: Jarcode Press
+  first_name: Jarcode
+  last_name: Press
+  tagline: Publish articles and learning series from Markdown.
+  url: https://example.com/
+  footer_note: Built with Jarcode Press.
+  github_url: null
+  linkedin_url: null
+navigation:
+  - {label: Home, path: index.html, enabled: true}
+  - {label: Articles, path: articles/index.html, enabled: true}
+  - {label: About, path: about.html, enabled: true}
+categories:
+  - name: Systems Infrastructure
+    slug: systems-infrastructure
+    order: 1
+    description: Practical notes on running and troubleshooting software.
+  - name: Applied AI
+    slug: applied-ai
+    order: 2
+    description: Examples of using and evaluating AI tools.
+  - name: Python
+    slug: python
+    order: 3
+    description: Small examples for building confidence with Python.
+series:
+  - name: Local AI Basics
+    slug: local-ai-basics
+    category: Applied AI
+    icon: neural-net
+    description: A short introduction to using a language model locally.
+    total_lessons: 2
+  - name: Python Essentials
+    slug: python-essentials
+    category: Python
+    icon: code
+    description: Learn how Python names, conditions, and loops work.
+    total_lessons: 2
+articles:
+  hide_empty_series: true
+  words_per_minute: 200
+build:
+  production: {include_drafts: false, show_empty_series: false}
+  preview: {include_drafts: true, show_empty_series: true}
+home:
+  recent_posts:
+    limit: 10
+    # category: python

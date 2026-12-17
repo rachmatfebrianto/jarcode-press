@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% from 'icons.html' import icon %}
+{% macro recent_rows(posts) %}
+  {% for post in posts %}
+    <li class="catalog-entry recent-entry">
+      <div class="catalog-row">
+        <h3 class="catalog-title">
+          <a class="recent-post-link" href="{{ rel(post.path) }}">
+            {{ icon('book-open' if post.series else 'file') }}
+            <span>{{ post.title }}<span class="sr-only"> ({{ 'Series post' if post.series else 'Blog post' }})</span></span>
+          </a>
+        </h3>
+        <time class="catalog-meta" datetime="{{ post.date }}">{{ post.short_date }}</time>
+      </div>
+    </li>
+  {% else %}
+    <li class="catalog-entry">No published posts yet.</li>
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+<main class="home catalog" id="main_content" tabindex="-1">
+  <h1 class="sr-only">Home</h1>
+  {% if categories %}
+    <section class="catalog-section catalog-primary">
+      <h2>What You’ll Find Here</h2>
+      <ul class="home-topic-list">
+        {% for category in categories %}
+          <li class="home-topic">
+            {% set artwork = icon(category.name) %}
+            {{ artwork or icon('file') }}
+            <div>
+              <h3>
+                {% if category.slug in catalog_categories %}
+                  <a href="{{ rel('articles/index.html') }}#{{ category.slug }}">{{ category.name }}</a>
+                {% else %}
+                  {{ category.name }}
+                {% endif %}
+              </h3>
+              {% if category.description is defined %}<p>{{ category.description }}</p>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  <section class="catalog-section home-recent{% if not categories %} catalog-primary{% endif %}">
+    <div class="home-recent-header">
+      <h2>Recent Posts</h2>
+      {% if recent_feeds|length > 1 %}
+        <label class="recent-filter" hidden>
+          Category
+          <select>
+            <option value=""{% if not recent_category %} selected{% endif %}>All categories</option>
+            {% for category in categories if category.slug in recent_feeds %}
+              <option value="{{ category.slug }}"{% if category.slug == recent_category %} selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+    </div>
+    <ul class="catalog-list recent-post-list" data-category="{{ recent_category }}">
+      {{ recent_rows(recent_feeds[recent_category]) }}
+    </ul>
+    {% if recent_feeds|length > 1 %}
+      <p class="sr-only" role="status"></p>
+      {% for category_slug, posts in recent_feeds.items() %}
+        <template data-recent-category="{{ category_slug }}">{{ recent_rows(posts) }}</template>
+      {% endfor %}
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

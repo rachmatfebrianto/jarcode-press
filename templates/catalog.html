@@ -1,0 +1,10 @@
+{% macro post_count(series) %}
+  {%- set drafts = series.entries|length - series.count -%}
+  {%- if series.count %}{{ series.count }} published post{{ '' if series.count == 1 else 's' }}{% endif -%}
+  {%- if series.count and drafts %} · {% endif -%}
+  {%- if drafts %}{{ drafts }} draft post{{ '' if drafts == 1 else 's' }}{% elif not series.count %}No posts yet{% endif -%}
+{% endmacro %}
+
+{% macro article_details(article) %}
+  <time datetime="{{ article.date }}">{{ article.short_date }}</time> · {{ article.minutes }} min read{% if not article.published %} · Draft preview{% endif %}
+{% endmacro %}

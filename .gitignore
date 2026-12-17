@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+preview/
+node_modules/
+.wrangler/
+.env
+/dist/
