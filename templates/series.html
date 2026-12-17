@@ -5,7 +5,9 @@
 <main class="series-directory catalog" id="main_content" tabindex="-1">
   <p class="catalog-back"><a href="{{ rel('articles/index.html') }}">← Articles</a></p>
   <h1>{{ series.name }}</h1>
-  {% if series.description %}<p class="catalog-description">{{ series.description }}</p>{% endif %}
+  {% if series.description %}
+    <p class="catalog-description">{{ series.description }}</p>
+  {% endif %}
   <p class="catalog-meta">{{ series.category }} · {{ post_count(series) }}</p>
   {% if series.entries %}
     <section class="catalog-section">

@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% from 'catalog.html' import post_count %}
 {% from 'icons.html' import icon %}
+
 {% macro category_label(name, slug, seen) %}
   <span class="catalog-category"{% if slug not in seen.slugs %} id="{{ slug }}"{% endif %}>{{ name }}</span>
   {% set seen.slugs = seen.slugs + [slug] %}
@@ -46,12 +47,15 @@
             <div class="catalog-row">
               <h3 class="catalog-title">
                 <a class="catalog-series-link" href="{{ rel(series.path) }}">
-                  {{ icon(series.get('icon')) or icon(series.category) or icon('book-open') }} <span>{{ series.name }}</span>
+                  {{ icon(series.get('icon')) or icon(series.category) or icon('book-open') }}
+                  <span>{{ series.name }}</span>
                 </a>
               </h3>
               {{ category_label(series.category, series.category_slug, seen) }}
             </div>
-            {% if series.description %}<p class="catalog-description">{{ series.description }}</p>{% endif %}
+            {% if series.description %}
+              <p class="catalog-description">{{ series.description }}</p>
+            {% endif %}
             <div class="catalog-actions">
               <span class="catalog-meta">{{ post_count(series) }}</span>
               <a href="{{ rel(series.path) }}" aria-label="View all posts in {{ series.name }}">View all posts</a>
@@ -71,7 +75,9 @@
               <h3 class="catalog-title"><a href="{{ rel(article.path) }}">{{ article.title }}</a></h3>
               <div class="catalog-blog-labels">
                 {{ category_label(article.category, article.category_slug, seen) }}
-                {% if not article.published %}<span class="catalog-meta">Draft preview</span>{% endif %}
+                {% if not article.published %}
+                  <span class="catalog-meta">Draft preview</span>
+                {% endif %}
               </div>
             </div>
           </li>

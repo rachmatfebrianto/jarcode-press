@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% from 'icons.html' import icon %}
+
 {% macro recent_rows(posts) %}
   {% for post in posts %}
     <li class="catalog-entry recent-entry">
@@ -37,7 +38,9 @@
                   {{ category.name }}
                 {% endif %}
               </h3>
-              {% if category.description is defined %}<p>{{ category.description }}</p>{% endif %}
+              {% if category.description is defined %}
+                <p>{{ category.description }}</p>
+              {% endif %}
             </div>
           </li>
         {% endfor %}
@@ -65,7 +68,9 @@
     {% if recent_feeds|length > 1 %}
       <p class="sr-only" role="status"></p>
       {% for category_slug, posts in recent_feeds.items() %}
-        <template data-recent-category="{{ category_slug }}">{{ recent_rows(posts) }}</template>
+        <template data-recent-category="{{ category_slug }}">
+          {{ recent_rows(posts) }}
+        </template>
       {% endfor %}
     {% endif %}
   </section>

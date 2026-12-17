@@ -1,14 +1,19 @@
 {% extends 'base.html' %}
+
 {% macro branch_toggle(id, label) %}
-  <button class="toc-branch-toggle" type="button" aria-controls="{{ id }}" aria-expanded="true" aria-label="{{ label }}" hidden>
+  <button class="toc-branch-toggle" type="button" aria-controls="{{ id }}"
+          aria-expanded="true" aria-label="{{ label }}" hidden>
     <span aria-hidden="true"></span>
   </button>
 {% endmacro %}
+
 {% macro heading_links(headings, id=none) %}
   <ul class="page-toc"{% if id %} id="{{ id }}"{% endif %}>
     {% for h in headings %}
       <li>
-        {% if h.children %}{{ branch_toggle('toc_children_' ~ h.id, 'Subsections of ' ~ h.text) }}{% endif %}
+        {% if h.children %}
+          {{ branch_toggle('toc_children_' ~ h.id, 'Subsections of ' ~ h.text) }}
+        {% endif %}
         <a href="#{{ h.id }}">{{ h.text }}</a>
         {% if h.children %}
           <ul id="toc_children_{{ h.id }}">
@@ -21,36 +26,100 @@
     {% endfor %}
   </ul>
 {% endmacro %}
-{% block content %}<main class="article-layout">
-<div class="article-sidebar-panel">
-  <button class="article-sidebar-toggle" type="button" aria-controls="article_navigation" aria-expanded="true" hidden>
-    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M8 4v12"/></svg>
-    <span>Hide navigation</span>
-  </button>
-<aside class="article-sidebar" id="article_navigation" aria-label="Article navigation">
-  {% if article_series %}
-    <details class="toc series-toc" open>
-      <summary>{{ article_series.name }}</summary>
-      <ul class="series-lessons">
-        {% for lesson in article_series.entries %}
-          {% set current = lesson.slug == article.slug %}
-          <li>
-            {% if current and article.headings %}{{ branch_toggle('toc_current_lesson', 'Sections in ' ~ lesson.title) }}{% endif %}
-            <a href="{{ rel(lesson.path) }}"{% if current %} aria-current="page"{% endif %}>
-              {{ '%02d'|format(lesson.lesson) }}. {{ lesson.title }}{% if not lesson.published %} · Draft{% endif %}
-            </a>
-            {% if current and article.headings %}{{ heading_links(article.headings, 'toc_current_lesson') }}{% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-    </details>
-  {% else %}
-    <details class="toc" open>
-      <summary>On this page</summary>
-      {{ heading_links(article.headings) }}
-    </details>
-  {% endif %}
-</aside>
-  <div class="article-sidebar-divider" role="separator" tabindex="0" aria-label="Article navigation width" aria-orientation="vertical" aria-controls="article_navigation" hidden></div>
-</div>
-<article class="article" id="main_content" tabindex="-1"><h1>{{ article.title }}</h1><div class="article-byline"><span class="author">By {{ article.author }}</span><span aria-hidden="true">·</span><time datetime="{{ article.date }}">{{ article.long_date }}</time></div><p class="meta"><a href="{% if article_series %}{{ rel(article_series.path) }}{% else %}{{ rel('articles/index.html') }}#{{ article.category_slug }}{% endif %}">{{ article.series or article.category }}</a>{% if article.series %} · Post {{ '%02d'|format(article.lesson) }}{% endif %} · {{ article.minutes }} min read{% if not article.published %} · Draft{% endif %}</p>{{ article.html|safe }}{% if article.series %}<nav class="pager series-pager" aria-label="Series navigation"><span>{% if article.prev %}<a href="{{ rel(article.prev.path) }}">← Post {{ '%02d'|format(article.prev.lesson) }}</a>{% endif %}</span>{% if article.lesson != 1 %}<a class="series-index" href="{{ rel(article_series.path) }}">Series index</a>{% else %}<span></span>{% endif %}<span>{% if article.next %}<a href="{{ rel(article.next.path) }}">Post {{ '%02d'|format(article.next.lesson) }} →</a>{% elif article.planned %}Post {{ '%02d'|format(article.lesson+1) }} · Planned{% endif %}</span></nav>{% else %}<div class="pager"><a href="{{ rel('articles/index.html') }}#{{ article.category_slug }}">← {{ article.category }} articles</a><a href="{{ rel('articles/index.html') }}">All articles →</a></div>{% endif %}</article></main>{% endblock %}
+
+{% block content %}
+<main class="article-layout">
+  <div class="article-sidebar-panel">
+    <button class="article-sidebar-toggle" type="button" aria-controls="article_navigation" aria-expanded="true" hidden>
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor"
+           stroke-width="1.5" aria-hidden="true">
+        <rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/>
+        <path d="M8 4v12"/>
+      </svg>
+      <span>Hide navigation</span>
+    </button>
+
+    <aside class="article-sidebar" id="article_navigation" aria-label="Article navigation">
+      {% if article_series %}
+        <details class="toc series-toc" open>
+          <summary>{{ article_series.name }}</summary>
+          <ul class="series-lessons">
+            {% for lesson in article_series.entries %}
+              {% set current = lesson.slug == article.slug %}
+              <li>
+                {% if current and article.headings %}
+                  {{ branch_toggle('toc_current_lesson', 'Sections in ' ~ lesson.title) }}
+                {% endif %}
+                <a href="{{ rel(lesson.path) }}"{% if current %} aria-current="page"{% endif %}>
+                  {{ '%02d' | format(lesson.lesson) }}. {{ lesson.title }}{% if not lesson.published %} · Draft{% endif %}
+                </a>
+                {% if current and article.headings %}
+                  {{ heading_links(article.headings, 'toc_current_lesson') }}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% else %}
+        <details class="toc" open>
+          <summary>On this page</summary>
+          {{ heading_links(article.headings) }}
+        </details>
+      {% endif %}
+    </aside>
+
+    <div class="article-sidebar-divider" role="separator" tabindex="0"
+         aria-label="Article navigation width" aria-orientation="vertical"
+         aria-controls="article_navigation" hidden></div>
+  </div>
+
+  <article class="article" id="main_content" tabindex="-1">
+    <h1>{{ article.title }}</h1>
+    <div class="article-byline">
+      <span class="author">By {{ article.author }}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ article.date }}">{{ article.long_date }}</time>
+    </div>
+
+    {% if article_series %}
+      {% set topic_url = rel(article_series.path) %}
+    {% else %}
+      {% set topic_url = rel('articles/index.html') ~ '#' ~ article.category_slug %}
+    {% endif %}
+    <p class="meta">
+      <a href="{{ topic_url }}">{{ article.series or article.category }}</a>
+      {% if article.series %} · Post {{ '%02d' | format(article.lesson) }}{% endif %}
+      · {{ article.minutes }} min read{% if not article.published %} · Draft{% endif %}
+    </p>
+
+    {{ article.html | safe }}
+
+    {% if article.series %}
+      <nav class="pager series-pager" aria-label="Series navigation">
+        <span>
+          {% if article.prev %}
+            <a href="{{ rel(article.prev.path) }}">← Post {{ '%02d' | format(article.prev.lesson) }}</a>
+          {% endif %}
+        </span>
+        {% if article.lesson != 1 %}
+          <a class="series-index" href="{{ rel(article_series.path) }}">Series index</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        <span>
+          {% if article.next %}
+            <a href="{{ rel(article.next.path) }}">Post {{ '%02d' | format(article.next.lesson) }} →</a>
+          {% elif article.planned %}
+            Post {{ '%02d' | format(article.lesson + 1) }} · Planned
+          {% endif %}
+        </span>
+      </nav>
+    {% else %}
+      <div class="pager">
+        <a href="{{ rel('articles/index.html') }}#{{ article.category_slug }}">← {{ article.category }} articles</a>
+        <a href="{{ rel('articles/index.html') }}">All articles →</a>
+      </div>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}

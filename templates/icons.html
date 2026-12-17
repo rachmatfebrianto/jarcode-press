@@ -24,33 +24,76 @@
   'vector': 'M3 3v18h18M7 17 19 5m-6 0h6v6',
   'scatter-plot': 'M3 3v18h18M10 16a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm4-5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm3 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm3-7a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z',
 } %}
-{% macro icon(name) %}{% if name == 'Systems Infrastructure' %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="7" rx="2" width="18" x="3" y="3"></rect><rect height="7" rx="2" width="18" x="3" y="14"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>{% endif %}{% if name == 'Python' %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6.5 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 3v1H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h6"/><path d="M6.5 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 3v1H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h6" transform="rotate(180 12 12)"/><circle cx="9.25" cy="5.4" r=".75" fill="currentColor" stroke="none"/><circle cx="14.75" cy="18.6" r=".75" fill="currentColor" stroke="none"/></svg>{% endif %}{% if name in ('code', 'Software Development') %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path></svg>{% endif %}{% if name == 'Applied AI' %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6-1 4 4 0 0 0-2 7 4 4 0 0 0 2 7 3 3 0 0 0 6 1V5Zm0 4h5l3-3m-8 10h5l3 3m-8-7h8"></path><circle cx="20" cy="6" r="1.5"></circle><circle cx="20" cy="12" r="1.5"></circle><circle cx="20" cy="19" r="1.5"></circle></svg>{% endif %}{% if name == 'terminal' %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"></path></svg>{% endif %}{% if name == 'folder' %}<svg aria-hidden="true" class="folder-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11H3z"></path><path d="M3 9h18"></path></svg>{% endif %}{% if name == 'book-open' %}<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2.5-9-2.5V18c4 0 7 .5 9 2.5 2-2 5-2.5 9-2.5V3.5c-4 0-7 .5-9 2.5Zm0 0v14.5"/></svg>{% endif %}{% if name == 'file' %}<svg aria-hidden="true" class="file-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"></path></svg>{% endif %}
-{%- if name in ('cpu', 'memory', 'database', 'network', 'layers', 'chart') %}
-  <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-    {%- if name == 'cpu' %}
-      <rect x="5.5" y="5.5" width="13" height="13" rx="2"/>
-      <rect x="9" y="9" width="6" height="6" rx="1"/>
-      <path d="M9 2.5v3m6-3v3m-6 13v3m6-3v3M2.5 9h3m-3 6h3m13-6h3m-3 6h3"/>
-    {%- elif name == 'memory' %}
-      <path d="M2.5 7h19v9h-8l-1.5 1.5L10.5 16h-8zM6 16v3m3-3v3m6-3v3m3-3v3"/>
-      <path d="M5.5 10h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3z"/>
-    {%- elif name == 'database' %}
-      <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
-      <path d="M4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0"/>
-    {%- elif name == 'network' %}
-      <rect x="9" y="3" width="6" height="5" rx="1"/>
-      <rect x="3" y="16" width="6" height="5" rx="1"/>
-      <rect x="15" y="16" width="6" height="5" rx="1"/>
-      <path d="M12 8v4m-6 4v-4h12v4"/>
-    {%- elif name == 'layers' %}
-      <path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>
-    {%- elif name == 'chart' %}
-      <path d="M3 4v16h18m-14-5 4-4 4 2 5-6"/>
-    {%- endif %}
-  </svg>
-{%- elif name in extra_icon_paths %}
-  <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
-    <path d="{{ extra_icon_paths[name] }}"/>
-  </svg>
-{%- endif -%}
+
+{# An unknown icon must return an empty string so callers can use a fallback. #}
+{% macro icon(name) -%}
+  {%- if name == 'Systems Infrastructure' -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <rect height="7" rx="2" width="18" x="3" y="3"></rect>
+      <rect height="7" rx="2" width="18" x="3" y="14"></rect>
+      <path d="M7 6.5h.01M7 17.5h.01"></path>
+    </svg>
+  {%- elif name == 'Python' -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+      <path d="M6.5 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 3v1H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h6"/>
+      <path d="M6.5 8V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 3v1H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h6" transform="rotate(180 12 12)"/>
+      <circle cx="9.25" cy="5.4" r=".75" fill="currentColor" stroke="none"/>
+      <circle cx="14.75" cy="18.6" r=".75" fill="currentColor" stroke="none"/>
+    </svg>
+  {%- elif name in ('code', 'Software Development') -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"></path>
+    </svg>
+  {%- elif name == 'Applied AI' -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <path d="M12 5a3 3 0 0 0-6-1 4 4 0 0 0-2 7 4 4 0 0 0 2 7 3 3 0 0 0 6 1V5Zm0 4h5l3-3m-8 10h5l3 3m-8-7h8"></path>
+      <circle cx="20" cy="6" r="1.5"></circle>
+      <circle cx="20" cy="12" r="1.5"></circle>
+      <circle cx="20" cy="19" r="1.5"></circle>
+    </svg>
+  {%- elif name == 'terminal' -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <path d="m4 6 6 6-6 6m9 0h7"></path>
+    </svg>
+  {%- elif name == 'folder' -%}
+    <svg aria-hidden="true" class="folder-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <path d="M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11H3z"></path>
+      <path d="M3 9h18"></path>
+    </svg>
+  {%- elif name == 'book-open' -%}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+      <path d="M12 6c-2-2-5-2.5-9-2.5V18c4 0 7 .5 9 2.5 2-2 5-2.5 9-2.5V3.5c-4 0-7 .5-9 2.5Zm0 0v14.5"/>
+    </svg>
+  {%- elif name == 'file' -%}
+    <svg aria-hidden="true" class="file-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"></path>
+    </svg>
+  {%- elif name in ('cpu', 'memory', 'database', 'network', 'layers', 'chart') %}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+      {%- if name == 'cpu' %}
+        <rect x="5.5" y="5.5" width="13" height="13" rx="2"/>
+        <rect x="9" y="9" width="6" height="6" rx="1"/>
+        <path d="M9 2.5v3m6-3v3m-6 13v3m6-3v3M2.5 9h3m-3 6h3m13-6h3m-3 6h3"/>
+      {%- elif name == 'memory' %}
+        <path d="M2.5 7h19v9h-8l-1.5 1.5L10.5 16h-8zM6 16v3m3-3v3m6-3v3m3-3v3"/>
+        <path d="M5.5 10h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3z"/>
+      {%- elif name == 'database' %}
+        <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
+        <path d="M4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0"/>
+      {%- elif name == 'network' %}
+        <rect x="9" y="3" width="6" height="5" rx="1"/>
+        <rect x="3" y="16" width="6" height="5" rx="1"/>
+        <rect x="15" y="16" width="6" height="5" rx="1"/>
+        <path d="M12 8v4m-6 4v-4h12v4"/>
+      {%- elif name == 'layers' %}
+        <path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>
+      {%- elif name == 'chart' %}
+        <path d="M3 4v16h18m-14-5 4-4 4 2 5-6"/>
+      {%- endif %}
+    </svg>
+  {%- elif name in extra_icon_paths %}
+    <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24">
+      <path d="{{ extra_icon_paths[name] }}"/>
+    </svg>
+  {%- endif -%}
 {% endmacro %}

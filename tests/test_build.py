@@ -112,10 +112,13 @@ class BuildTests(unittest.TestCase):
 
         home_url = home.select_one('link[rel="canonical"]')['href']
         self.assertEqual(home.select_one('link[rel="icon"]')['href'], 'favicon.ico')
-        self.assertTrue(home.select_one('a.brand > .brand-name > svg.brand-icon[aria-hidden="true"]'))
         self.assertEqual(home.select_one('meta[property="og:image"]')['content'],
                          home_url + 'social-preview.png')
-        self.assertIsNone(self.html(f'dist/articles/{first}').select_one('.brand-icon'))
+        for page in ('index.html', 'about.html', 'articles/index.html',
+                     'articles/series/local-ai-basics.html', f'articles/{first}', '404.html'):
+            with self.subTest(brand_page=page):
+                icons = self.html(f'dist/{page}').select('a.brand > .brand-name > svg.brand-icon[aria-hidden="true"]')
+                self.assertEqual(len(icons), 1)
         self.assertTrue(preview_index.select_one('#python-essentials .catalog-title svg'))
         self.assertTrue(preview_index.select_one('#local-ai-basics .catalog-title svg'))
 
