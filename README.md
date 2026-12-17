@@ -4,28 +4,47 @@ Jarcode Press is a Python static site generator for Markdown blogs and learning 
 
 The starter includes example articles, one draft series post, and a sample About page. Replace these with your own content when you are ready.
 
-## 1. Initial setup
+## 1. Quick start
 
-Install Python 3.10+ (3.12+ recommended) for local builds. Run these commands from the project directory.
+Install Python 3.10 or newer, then clone the repository:
 
-Windows PowerShell:
+```bash
+git clone https://github.com/rachmatfebrianto/jarcode-press.git
+cd jarcode-press
+```
+
+**Windows PowerShell**
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe build.py
+.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Linux/macOS:
+**Linux or macOS**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python build.py
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-For the commands below, activate your virtual environment or replace `python` with the full path to its executable. On Windows, `.\.venv\Scripts\Activate.ps1` activates it if your execution policy allows it.
+Open [the sample site](http://127.0.0.1:8000/) in your browser. Press Ctrl+C to stop the server. For the commands below, activate the virtual environment or use its Python executable as shown above.
 
-Edit `site.yaml` to set your site name, wordmark, tagline, and public URL. The starter uses `https://example.com/` as a placeholder. Leave social URLs empty to hide their icons, or add your own profile links.
+Edit `site.yaml` to set your site name, tagline, and public URL. Add Markdown posts under `content/articles/` and run the build again to see your changes.
+
+## Screenshots
+
+### Home
+
+![Jarcode Press Home showing topic categories, a category filter, and recent posts](docs/screenshots/home.png)
+
+### Articles
+
+![Jarcode Press Articles showing content filters, two learning series, and standalone blog posts](docs/screenshots/articles.png)
 
 ## 2. Daily writing workflow
 
